@@ -20,6 +20,7 @@ Caja con tres figuras de Halloween (fantasma, momia y parca de una guirnalda LED
 | `cad/` | Diseño paramétrico en OpenSCAD (`MODO` elige montaje, piezas, caja, tapa…) |
 | `stl/` | Piezas exportadas listas para laminar |
 | `firmware/` | Sketch definitivo (`automata_halloween`) y sketch de prueba de componentes (`prueba_componentes`) |
+| `temporadas/` | Sonidos y material de cada festividad (Navidad: melodía original y su generador) |
 | `docs/` | Manuales, esquema de conexiones, vistas del montaje y plantilla 2D de la tapa |
 
 ## Piezas a imprimir
@@ -30,7 +31,8 @@ Caja con tres figuras de Halloween (fantasma, momia y parca de una guirnalda LED
 | `excentrica.stl` | 3 | Reborde contra la cama |
 | `arandela.stl` | 3 | Plana (segundo reborde de cada excéntrica) |
 | `biela.stl` | 3 | Plana (collar + brazo) |
-| `paleta.stl` | 3 | Cara de pegar la figura contra la cama |
+| `paleta.stl` | 3 | Halloween: cara de pegar la figura contra la cama |
+| `peana.stl` | 3 | Navidad / figuras blandas: tal cual, encaje contra la cama, sin soportes |
 | `acople.stl` | 1 | De pie |
 | `soporte.stl` | 2 | De pie, sin soportes |
 | `soporte_motor.stl` | 1 | De pie, sin soportes |
@@ -81,6 +83,27 @@ Ajustes del HC-SR501: jumper en **H** (redisparo) y potenciómetro de tiempo al 
 ## Grabar el sonido
 
 Consulta el **[manual del módulo de sonido](docs/manual_modulo_sonido.md)**: identificación de pads, conexionado, configuración, cómo grabar (con micrófono o por cable) y solución de problemas. En resumen: graba unos 20 s para que coincida con `DURACION_BAILE` y conecta D6 al pad **PE** (reproducción por pulso).
+
+## Cambiar de temporada
+
+El mecanismo, la caja y la electrónica son los mismos todo el año; por festividad solo cambian las figuras, su soporte y el sonido.
+
+| Temporada | Figuras | Soporte | Sonido |
+|---|---|---|---|
+| Halloween | Fantasma, momia y parca (guirnalda LED) | `paleta.stl`, figura pegada por detrás | Efecto grabado por el usuario |
+| Navidad | Dos gnomos y un búho nórdicos de fieltro (≈10 cm) | `peana.stl`: la figura se pincha por debajo, sin pegamento | [`temporadas/navidad/polska_del_gnomo.mp3`](temporadas/navidad/polska_del_gnomo.mp3) |
+
+Pasos para cambiar:
+
+1. Saca las figuras con su soporte de las bielas (van encajadas a presión) y pon los soportes de la nueva temporada.
+2. Pincha o pega las figuras. Las de fieltro: centra el pincho en la base y empuja hasta que el fieltro apoye en el disco.
+3. Graba el sonido nuevo en el módulo (ver [manual](docs/manual_modulo_sonido.md)); cada grabación borra la anterior.
+4. Si el sonido no dura 20 s, ajusta `DURACION_BAILE` en el sketch.
+5. Las figuras de Navidad no llevan luz: la salida D5 puede encender en su lugar una guirnalda de microLED de 3 V (de las de 2 pilas AA) con el mismo circuito del transistor.
+
+### Polska del gnomo (Navidad)
+
+Melodía original escrita para el autómata: polska nórdica en 3/4 en re dórico, 144 ppm, 16 compases = 20 s exactos (lo que dura el baile). Caja de música para la melodía, punteo tipo kantele y cascabeles, todo por encima de 250 Hz para que suene bien en el altavoz de 30 mm. `componer.py` la regenera (Python con numpy y scipy) por si quieres cambiar notas, tempo o instrumentos.
 
 ## Montaje
 

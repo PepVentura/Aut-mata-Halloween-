@@ -6,7 +6,7 @@
 // MODO = "tapa"      -> tapa con los agujeros de las varillas y de los cables
 // MODO = "plantilla" -> plantilla 2D de la tapa (por si prefieres hacerla en DM)
 // MODO = "prueba_usb" -> trozo de pared con el hueco del USB-C, para probar antes de la caja
-// MODO = "eje" | "excentrica" | "arandela" | "biela" | "paleta" | "acople" | "soporte" | "soporte_motor" -> pieza suelta
+// MODO = "eje" | "excentrica" | "arandela" | "biela" | "paleta" | "peana" | "acople" | "soporte" | "soporte_motor" -> pieza suelta
 //
 // Piezas a imprimir: 1 eje, 3 excéntricas, 3 arandelas, 3 bielas, 3 paletas, 2 soportes, 1 soporte de motor, 1 acople,
 //                    1 caja y 1 tapa (caben enteras en una cama de 260x260)
@@ -62,6 +62,12 @@ biela_l      = 85;     // del centro de la excéntrica a la punta
 // Paleta donde se pega la figura (por detrás)
 paleta_w = 28; paleta_h = 30; paleta_t = 2.5;
 encaje   = 12;
+
+// Peana de pincho (Navidad y figuras blandas de fieltro/relleno): la figura se pincha por debajo
+peana_d  = 34;     // disco de apoyo
+peana_t  = 2.5;
+pincho_l = 22;     // largo del pincho (que no asome por la figura)
+pincho_d = 4;
 
 // Tapa
 tapa_x0 = -28; tapa_x1 = 218; tapa_fondo = 96;   // interior de la caja
@@ -170,6 +176,28 @@ module biela() {
             translate([-biela_ancho / 2, 0, 0]) cube([biela_ancho, biela_l, biela_grueso]);
         }
         translate([0, 0, -1]) cylinder(d = ci, h = biela_grueso + 2);
+    }
+}
+
+module peana() {
+    // Se imprime tal cual: encaje contra la cama, cono a 45° bajo el disco (sin soportes) y pincho hacia arriba.
+    // Las púas son más anchas por abajo: entran al pinchar la figura y frenan al tirar de ella.
+    hx = biela_grueso + 0.4;
+    hy = biela_ancho + 0.4;
+    col = [hx + 4, hy + 4];
+    zd = encaje + 2;                  // cara inferior del disco
+    r0 = max(col) / 2;
+    difference() {
+        union() {
+            translate([-col[0] / 2, -col[1] / 2, 0]) cube([col[0], col[1], zd]);
+            translate([0, 0, zd - (peana_d / 2 - r0)]) cylinder(r1 = r0, r2 = peana_d / 2, h = peana_d / 2 - r0);
+            translate([0, 0, zd]) cylinder(d = peana_d, h = peana_t);
+            translate([0, 0, zd + peana_t]) {
+                cylinder(d1 = pincho_d, d2 = 1.8, h = pincho_l, $fn = 24);
+                for (z = [5, 10, 15]) translate([0, 0, z]) cylinder(d1 = pincho_d + 1.2 - z * 0.08, d2 = 1.8, h = 3, $fn = 24);
+            }
+        }
+        translate([-hx / 2, -hy / 2, -1]) cube([hx, hy, encaje + 1]);
     }
 }
 
@@ -384,6 +412,7 @@ else if (MODO == "excentrica") excentrica();
 else if (MODO == "arandela") arandela();
 else if (MODO == "biela") biela();
 else if (MODO == "paleta") paleta();
+else if (MODO == "peana") peana();
 else if (MODO == "acople") acople();
 else if (MODO == "soporte") soporte();
 else if (MODO == "soporte_motor") soporte_motor();
