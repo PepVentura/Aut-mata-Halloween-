@@ -19,12 +19,12 @@ Espera 1 minuto a que se estabilice el PIR
 │      │ sí                               │
 │      ▼                                  │
 │   Dispara el sonido (pulso en D6)       │
-│   Enciende las figuras (D5 en HIGH)     │
+│   Activa D5 (libre, sin iluminación)    │
 │   Mueve el motor 20 s (D8–D11):         │
 │     tramos de ½ a 1½ vueltas,           │
 │     con pausas y cambios de sentido     │
 │     al azar                             │
-│   Apaga las figuras y el motor          │
+│   Apaga el motor                        │
 │      │                                  │
 │      ▼                                  │
 │   Descansa 5 s                          │
@@ -46,9 +46,9 @@ Mientras baila no vuelve a leer el sensor. Si al terminar los 5 s de descanso si
 |---|---|---|
 | **5V** | 5 V del USB-C (placa de reparto) | Alimentación del Uno |
 | **GND** | GND común | Masa |
-| **3.3V** | Resistencia de 10–22 Ω → + de las figuras | Alimentación de las figuras LED (máx. 150 mA) |
+| **3.3V** | Nada | Libre |
 | **D2** | OUT del PIR HC-SR501 | Entrada: HIGH = movimiento |
-| **D5** | Resistencia de 1 kΩ → base del NPN | Salida: HIGH = figuras encendidas |
+| **D5** | Nada | Libre. El sketch la pone en HIGH durante el baile, por si algún día se añaden luces |
 | **D6** | Pad **PE** del módulo de sonido | Pulso a GND de 100 ms = reproducir |
 | **D8** | IN1 del ULN2003 | Bobina 1 del motor |
 | **D9** | IN2 del ULN2003 | Bobina 2 del motor |
@@ -65,7 +65,7 @@ El resto de pines quedan libres. El esquema completo está en [esquema.png](esqu
 - **Entrada:** los 5 V del conector USB-C entran por el **pin 5V** del Uno, y la masa por **GND**.
 - **No uses el jack ni el pin VIN:** pasan por el regulador interno, que necesita al menos 7 V. Con 5 V el Uno funcionaría mal o se reiniciaría.
 - **Condensador de 470 µF:** junto a la entrada USB-C, entre 5 V y GND. Absorbe los picos del motor y evita que el Uno se reinicie al empezar el baile.
-- **Consumo total:** menos de 0,5 A (motor unos 250 mA, Uno unos 50 mA, figuras menos de 100 mA). Basta un cargador de 1 A.
+- **Consumo total:** menos de 0,5 A (motor unos 250 mA, Uno unos 50 mA, módulo de sonido y PIR muy poco). Basta un cargador de 1 A.
 
 > ⚠️ **Para programar el Uno, desenchufa antes el USB-C de la caja.** Así las dos fuentes de 5 V, la del ordenador y la del cargador, nunca quedan unidas. Mientras está conectado al ordenador, el USB alimenta solo el Uno: el motor y el resto no reciben corriente. Para probarlo todo con el ordenador conectado, sigue la sección 6.
 
@@ -115,11 +115,11 @@ Abre **Herramientas → Monitor serie**, pon la velocidad en **9600 baudios** y 
 | **m** | Motor | Una vuelta completa en un sentido y otra en el contrario, unos 6 s cada una, suave y sin saltos |
 | **p** | PIR | Durante 30 s, cada vez que te mueves aparece «MOVIMIENTO (HIGH)» y al rato «nada (LOW)» |
 | **s** | Sonido | Suena la grabación completa del módulo |
-| **l** | Figuras | Se encienden 3 s y se apagan |
-| **b** | Baile de prueba | Sonido, figuras encendidas y motor alternando de sentido durante 10 s |
+| **l** | Salida D5 | Sin iluminación no hace nada visible: sáltala |
+| **b** | Baile de prueba | Sonido y motor alternando de sentido durante 10 s |
 | **?** | Menú | Vuelve a mostrar las opciones |
 
-Haz las pruebas en este orden: **m → l → s → p → b**. Si una falla, consulta la sección 9 antes de seguir.
+Haz las pruebas en este orden: **m → s → p → b**. Si una falla, consulta la sección 9 antes de seguir.
 
 > El PIR necesita alrededor de **1 minuto** desde que recibe alimentación para estabilizarse. Durante ese rato puede dar detecciones falsas.
 
@@ -182,6 +182,4 @@ En la placa del sensor, con la lente hacia abajo:
 | Baila solo, sin nadie delante | El PIR no ha terminado de estabilizarse, la sensibilidad está alta, o hay corrientes de aire o calor delante | Espera el minuto, baja Sx y aleja el autómata de radiadores y ventanas |
 | Nunca detecta | Jumper o potenciómetros mal, o cable OUT suelto | Usa la prueba **p**. El HC-SR501 no tiene LED indicador, así que fíate del monitor serie |
 | No suena | Pad equivocado (PL en vez de PE), diodo al revés o sin masa común | Consulta el [manual del módulo de sonido](manual_modulo_sonido.md) |
-| Las figuras no se encienden | Transistor mal orientado, o cables + y − cambiados | Comprueba qué patilla es emisor, base y colector en la hoja de datos de tu transistor (cambia entre 2N2222 y BC547) |
-| Las figuras brillan poco | Resistencia demasiado alta | Pasa de 22 Ω a 10 Ω |
 | Cada baile es idéntico | A0 conectado a algo | Deja A0 libre |

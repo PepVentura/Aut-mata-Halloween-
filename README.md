@@ -47,8 +47,8 @@ Caja con tres figuras de Halloween (fantasma, momia y parca de una guirnalda LED
 - Conector USB-C de panel con cables
 - Módulo grabador de voz (30/120 s), altavoz 8 Ω 2 W (30 mm) y un diodo 1N4007 o 1N4148
 - Tornillería: 2 × M3/M4 (motor), 6 × M2 x 6 avellanados de rosca chapa (arandela a excéntrica), 6 × M3x8 avellanados de rosca chapa (soportes desde debajo de la caja), 2 × M2 de rosca chapa (PIR), 10 × rosca chapa M3/2,9 x 10 y 2 × M2 x 8 de rosca chapa (placas electrónicas)
-- Transistor NPN (2N2222/BC547), resistencias de 1 kΩ y 10–22 Ω, condensador 470 µF / 10 V y placa perforada para el reparto de 5 V/GND
-- Las figuras se alimentan del pin 3,3 V del Uno (consumo < 100 mA, sin pilas)
+- Condensador 470 µF / 10 V y placa perforada para el reparto de 5 V/GND
+- Sin iluminación: las figuras no llevan luz (D5 y 3.3V quedan libres)
 
 ## Conexiones
 
@@ -64,10 +64,9 @@ Manuales: **[Arduino Uno](docs/manual_arduino.md)** (pines, alimentación, progr
 | Módulo de sonido | B+ / GND | 5V **a través de un diodo** (~4,3 V) / GND |
 | Módulo de sonido | PE (reproducción por pulso) | D6 |
 | Módulo de sonido | SPK | Altavoz 8 Ω |
-| Figuras LED | Base del NPN vía 1 kΩ | D5 |
-| Figuras LED | + (vía 10–22 Ω) / − al colector del NPN | 3.3V / emisor del NPN a GND |
 | Uno | 5V / GND | 5 V y GND del USB-C (no usar VIN ni el jack) |
 | Condensador 470 µF | + / − | 5 V / GND, junto a la entrada USB-C |
+| — | Libres | D5, 3.3V y A0 (A0 sin conectar: da el azar del baile) |
 
 Ajustes del HC-SR501: jumper en **H** (redisparo) y potenciómetro de tiempo al mínimo; la duración del baile la decide el código. Al encender, el PIR necesita ~1 minuto para estabilizarse.
 
@@ -76,7 +75,7 @@ Ajustes del HC-SR501: jumper en **H** (redisparo) y potenciómetro de tiempo al 
 - **USB-C:** muchos conectores de dos cables no llevan las resistencias de 5,1 kΩ en CC. Sin ellas, un cargador USB-C a USB-C no da corriente; usa un cable USB-A a USB-C.
 - **Hueco del USB-C:** hecho para el cuerpo del conector (12 × 5 mm medidos, con 0,4 mm de holgura): el cuerpo atraviesa la pared desde fuera, el frontal más ancho hace de tope y las pestañas enganchan por dentro en la pared rebajada. Antes de la caja imprime `stl/prueba_usb.stl` (un trozo de pared de 2 minutos) y, si no encaja, ajusta `usb_w`, `usb_h` y `usb_pared`.
 - **Altavoz:** de 30 mm (`alt_d`). Se coloca con el cono hacia la rejilla dentro del aro y se fija con unos puntos de termocola.
-- **Placas electrónicas:** van de pie en la pared trasera sobre columnas de 6 mm (el Uno no cabe tumbado). Las medidas del Uno son las oficiales; las del ULN2003 (agujeros a 27 × 30 mm) y el módulo de sonido (placa 28 × 30, agujeros a 25 × 5 mm: el izquierdo abajo y el derecho 5 mm más alto, tornillos M2) están medidas; la placa del transistor es provisional: mide la posición de sus agujeros y ajusta la lista `placas` antes de imprimir la caja.
+- **Placas electrónicas:** van de pie en la pared trasera sobre columnas de 6 mm (el Uno no cabe tumbado). Las medidas del Uno son las oficiales; las del ULN2003 (agujeros a 27 × 30 mm) y el módulo de sonido (placa 28 × 30, agujeros a 25 × 5 mm: el izquierdo abajo y el derecho 5 mm más alto, tornillos M2) están medidas; la placa perforada de reparto de 5 V/GND usa las columnas previstas para 30 × 20 mm con agujeros en esquinas opuestas.
 - **Lente del PIR:** ajusta `pir_sep` según el grosor de la base de la lente.
 - **Motor parado:** el sketch apaga las bobinas al terminar cada baile para que no se caliente.
 
@@ -99,7 +98,7 @@ Pasos para cambiar:
 2. Pincha o pega las figuras. Las de fieltro: centra el pincho en la base y empuja hasta que el fieltro apoye en el disco.
 3. Graba el sonido nuevo en el módulo (ver [manual](docs/manual_modulo_sonido.md)); cada grabación borra la anterior.
 4. Si el sonido no dura 20 s, ajusta `DURACION_BAILE` en el sketch.
-5. Las figuras de Navidad no llevan luz: la salida D5 puede encender en su lugar una guirnalda de microLED de 3 V (de las de 2 pilas AA) con el mismo circuito del transistor.
+5. El montaje actual no lleva iluminación. D5 queda libre por si algún año quieres añadir luces: el sketch ya la activa durante el baile.
 
 ### Polska del gnomo (Navidad)
 
@@ -114,6 +113,6 @@ Melodía original escrita para el autómata: polska nórdica en 3/4 en re dóric
 5. Pasa las bielas por los agujeros de la tapa, encaja las paletas y pega las figuras por detrás.
 6. Baja los cables de la guirnalda por los agujeros pequeños, dejando un bucle flojo dentro.
 7. Pega el altavoz en su aro de la pared frontal.
-8. Atornilla el Arduino, el ULN2003, el módulo de sonido y la placa del transistor a sus columnas de la pared trasera, con los componentes hacia dentro. La pila de la guirnalda va con cinta de doble cara en el suelo, detrás del mecanismo.
+8. Atornilla el Arduino, el ULN2003, el módulo de sonido y la placa de reparto a sus columnas de la pared trasera, con los componentes hacia dentro. La pila de la guirnalda va con cinta de doble cara en el suelo, detrás del mecanismo.
 
 ![Interior](docs/interior.png)
