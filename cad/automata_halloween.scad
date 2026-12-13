@@ -123,9 +123,12 @@ placas = [
 ];
 
 function hex_ac(ec) = ec / cos(30);
-function x_manivela(i) = x_primera + i * separacion;
+// Posición de cada excéntrica (y de su agujero en la tapa). Versión 2: la 1ª se desplaza 15 mm y la 2ª
+// 7,5 mm hacia el motor para separar más las figuras (queda 72,5 mm entre centros).
+desplaz_figuras = [-15, -7.5, 0];
+function x_manivela(i) = x_primera + i * separacion + desplaz_figuras[i];
 function x_varilla(i)  = x_manivela(i) + exc_reborde_t + juego / 2 + biela_grueso / 2;
-x_soportes = [x_primera + separacion / 2, x_primera + 2 * separacion + 25];
+x_soportes = [72.5, 195];   // fijos: coinciden con los agujeros del suelo de la caja ya impresa
 
 echo(str("Caja exterior: ", tapa_x1 - tapa_x0 + 2 * pared, " x ", tapa_fondo + 2 * pared, " x ", altura_tapa + grosor_tapa + suelo, " mm"));
 for (i = [0:2]) echo(str("Agujero varilla ", i + 1, ": x = ", x_varilla(i) - tapa_x0, " mm desde el borde izquierdo de la tapa, centrado en fondo"));
