@@ -6,7 +6,7 @@
 // MODO = "tapa"      -> tapa con los agujeros de las varillas y de los cables
 // MODO = "plantilla" -> plantilla 2D de la tapa (por si prefieres hacerla en DM)
 // MODO = "prueba_usb" -> trozo de pared con el hueco del USB-C, para probar antes de la caja
-// MODO = "eje" | "excentrica" | "arandela" | "biela" | "paleta" | "peana" | "acople" | "soporte" | "soporte_motor" -> pieza suelta
+// MODO = "eje" | "excentrica" | "arandela" | "biela" | "paleta" | "peana" | "acople" | "soporte" | "tapa_soporte" | "casquillo" | "soporte_motor" -> pieza suelta
 //
 // Piezas a imprimir: 1 eje, 3 excéntricas, 3 arandelas, 3 bielas, 3 paletas, 2 soportes, 1 soporte de motor, 1 acople,
 //                    1 caja y 1 tapa (caben enteras en una cama de 260x260)
@@ -227,16 +227,68 @@ module acople() {
     }
 }
 
+// ---------- Soportes del eje con casquillo ----------
+// El eje hexagonal gira dentro de un casquillo (hexagonal por dentro, redondo por fuera) que a su
+// vez gira en un alojamiento redondo: roce redondo contra redondo, sin golpes de las esquinas.
+// Soporte abierto por arriba + tapa atornillada y casquillo partido en dos mitades, para poder
+// montarlo con las excéntricas ya pegadas al eje.
+soporte_t      = 8;      // grueso del soporte en la dirección del eje
+soporte_y      = 15;     // medio ancho de la columna y la tapa
+casq_d         = 14;     // diámetro exterior del casquillo
+casq_holgura   = 0.4;    // holgura diametral casquillo-alojamiento
+casq_reborde_d = 18;
+casq_reborde_t = 1.5;
+casq_juego     = 0.3;    // juego axial total
+casq_l         = soporte_t + casq_juego;
+tapa_torn_y    = 11;     // tornillos de la tapa (rosca chapa 2,9 x 10)
+
 module soporte() {
-    // Pieza en el plano Y-Z, agujero del eje a altura_eje
+    st = soporte_t;
     difference() {
         union() {
-            translate([-3, -10, 0]) cube([6, 20, altura_eje]);
-            translate([-3, 0, altura_eje]) rotate([0, 90, 0]) cylinder(d = 20, h = 6);
+            translate([-st / 2, -soporte_y, 0]) cube([st, 2 * soporte_y, altura_eje]);
             translate([-10, -17, 0]) cube([20, 34, 3]);
         }
-        translate([-4, 0, altura_eje]) rotate([0, 90, 0]) cylinder(d = hex_ac(hex_ec) + 0.8, h = 8);
+        // media cuna del casquillo (abierta por arriba)
+        translate([-st / 2 - 1, 0, altura_eje]) rotate([0, 90, 0]) cylinder(d = casq_d + casq_holgura, h = st + 2);
+        // pilotos para los tornillos de la tapa
+        for (y = [-tapa_torn_y, tapa_torn_y]) translate([0, y, altura_eje - 12]) cylinder(d = 2.5, h = 13, $fn = 16);
+        // pilotos para los tornillos del suelo
         for (y = [-13, 13]) translate([0, y, -1]) cylinder(d = 2.6, h = 5);
+    }
+}
+
+module tapa_soporte() {
+    // En posición de montaje (de altura_eje hacia arriba)
+    st = soporte_t;
+    h = casq_d / 2 + casq_holgura / 2 + 3;
+    difference() {
+        translate([-st / 2, -soporte_y, altura_eje]) cube([st, 2 * soporte_y, h]);
+        translate([-st / 2 - 1, 0, altura_eje]) rotate([0, 90, 0]) cylinder(d = casq_d + casq_holgura, h = st + 2);
+        for (y = [-tapa_torn_y, tapa_torn_y]) {
+            translate([0, y, altura_eje - 1]) cylinder(d = 3.2, h = h + 2, $fn = 16);
+            translate([0, y, altura_eje + 3]) cylinder(d = 6, h = h, $fn = 24);   // cabeza embutida
+        }
+    }
+}
+
+module casquillo_entero() {
+    // Eje a lo largo de Z: reborde, manguito, reborde
+    difference() {
+        union() {
+            cylinder(d = casq_reborde_d, h = casq_reborde_t);
+            cylinder(d = casq_d, h = 2 * casq_reborde_t + casq_l);
+            translate([0, 0, casq_reborde_t + casq_l]) cylinder(d = casq_reborde_d, h = casq_reborde_t);
+        }
+        translate([0, 0, -1]) agujero_hex(2 * casq_reborde_t + casq_l + 2);
+    }
+}
+
+module medio_casquillo() {
+    // Mitad para imprimir: la cara de corte contra la cama
+    rotate([90, 0, 0]) intersection() {
+        casquillo_entero();
+        translate([-20, 0, -1]) cube([40, 20, 40]);
     }
 }
 
@@ -387,7 +439,12 @@ module montaje() {
         rotate([0, 90, 0]) cylinder(d = 28, h = 19);
     color("gray") translate([1, 0, altura_eje]) rotate([0, 90, 0]) acople();
     color("gold") translate([inicio_eje, 0, altura_eje]) rotate([ang, 0, 0]) eje_hex();
-    for (x = x_soportes) color("SteelBlue") translate([x, 0, 0]) soporte();
+    for (x = x_soportes) {
+        color("SteelBlue") translate([x, 0, 0]) soporte();
+        color("LightSteelBlue") translate([x, 0, 0]) tapa_soporte();
+        color("white") translate([x - casq_l / 2 - casq_reborde_t, 0, altura_eje]) rotate([ang, 0, 0])
+            rotate([0, 90, 0]) casquillo_entero();
+    }
     for (i = [0:2]) figura_en(i, ang);
     color("DarkSlateGray", 0.35) translate([0, 0, altura_tapa]) tapa();
     color("Purple", 0.15) caja();
@@ -401,7 +458,9 @@ module imprimir() {
     for (i = [0:2]) translate([145 + i * 39, 20, 0]) biela();
     for (i = [0:2]) translate([20 + i * 35, 100, 0]) paleta();
     translate([20, 150, 0]) acople();
-    for (i = [0:1]) translate([60 + i * 30, 155, 0]) rotate([0, 0, 90]) soporte();
+    for (i = [0:1]) translate([60 + i * 32, 155, 0]) rotate([0, 0, 90]) soporte();
+    for (i = [0:1]) translate([60 + i * 32, 200, soporte_t / 2]) rotate([0, 90, 0]) translate([0, 0, -altura_eje]) tapa_soporte();
+    for (i = [0:3]) translate([130 + i * 22, 205, 0]) medio_casquillo();
     translate([165, 150, 0]) soporte_motor();
 }
 
@@ -415,6 +474,9 @@ else if (MODO == "paleta") paleta();
 else if (MODO == "peana") peana();
 else if (MODO == "acople") acople();
 else if (MODO == "soporte") soporte();
+else if (MODO == "tapa_soporte")   // boca abajo: cara superior contra la cama
+    translate([0, 0, casq_d / 2 + casq_holgura / 2 + 3]) rotate([180, 0, 0]) translate([0, 0, -altura_eje]) tapa_soporte();
+else if (MODO == "casquillo") medio_casquillo();
 else if (MODO == "soporte_motor") soporte_motor();
 else if (MODO == "caja") caja();
 else if (MODO == "prueba_usb")   // trozo de pared para probar el encaje del USB-C (imprimir tumbado)
