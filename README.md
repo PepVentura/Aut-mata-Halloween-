@@ -34,7 +34,9 @@ Caja con tres figuras de Halloween (fantasma, momia y parca de una guirnalda LED
 | `paleta.stl` | 3 | Halloween: cara de pegar la figura contra la cama |
 | `peana.stl` | 3 | Navidad / figuras blandas: tal cual, encaje contra la cama, sin soportes |
 | `acople.stl` | 1 | De pie |
-| `soporte.stl` | 2 | De pie, sin soportes |
+| `soporte.stl` | 2 | De pie, sin soportes (cuna abierta por arriba) |
+| `tapa_soporte.stl` | 2 | Tal cual: cara superior contra la cama |
+| `casquillo.stl` | 4 | Medio casquillo, cara de corte contra la cama (2 mitades por soporte) |
 | `soporte_motor.stl` | 1 | De pie, sin soportes |
 | `caja.stl` | 1 | Boca arriba, 251 × 101 × 95 mm (cabe en la Kobra X) |
 | `tapa.stl` | 1 | Plana |
@@ -46,7 +48,7 @@ Caja con tres figuras de Halloween (fantasma, momia y parca de una guirnalda LED
 - Arduino Nano o Uno
 - Conector USB-C de panel con cables
 - Módulo grabador de voz (30/120 s), altavoz 8 Ω 2 W (30 mm) y un diodo 1N4007 o 1N4148
-- Tornillería: 2 × M3/M4 (motor), 6 × M2 x 6 avellanados de rosca chapa (arandela a excéntrica), 6 × M3x8 avellanados de rosca chapa (soportes desde debajo de la caja), 2 × M2 de rosca chapa (PIR), 10 × rosca chapa M3/2,9 x 10 y 2 × M2 x 8 de rosca chapa (placas electrónicas)
+- Tornillería: 2 × M3/M4 (motor), 6 × M2 x 6 avellanados de rosca chapa (arandela a excéntrica), 6 × M3x8 avellanados de rosca chapa (soportes desde debajo de la caja), 2 × M2 de rosca chapa (PIR), 4 × rosca chapa 2,9 x 10 (tapas de los soportes), 10 × rosca chapa M3/2,9 x 10 y 2 × M2 x 8 de rosca chapa (placas electrónicas)
 - Condensador 470 µF / 10 V y placa perforada para el reparto de 5 V/GND
 - Sin iluminación: las figuras no llevan luz (D5 y 3.3V quedan libres)
 
@@ -108,7 +110,7 @@ Melodía original escrita para el autómata: polska nórdica en 3/4 en re dóric
 
 1. Atornilla el soporte del motor y los dos soportes del eje desde debajo de la caja.
 2. Fija el motor al soporte y encaja el acople en su eje.
-3. Mete el eje hexagonal por los soportes. Para cada figura, ensarta en este orden: excéntrica (reborde hacia el motor), biela con el collar alrededor del disco y arandela, con el mismo contorno que la excéntrica y el avellanado hacia fuera. Atornilla la arandela a la excéntrica con dos M2 x 6. Cada excéntrica va girada dos caras del hexágono (120°) respecto a la anterior. Cuando las bielas estén alineadas con los agujeros de la tapa, fija cada excéntrica al eje con una gota de cianoacrilato para que no se desplace. Un poco de vaselina o grasa de silicona en el disco reduce el ruido.
+3. Coloca el eje sobre las cunas de los soportes con un casquillo en cada uno: las dos mitades abrazan el eje (una gota de cianoacrilato las une entre sí y al eje), con vaselina o grasa por fuera; encima va la tapa con dos tornillos 2,9 x 10. Para cada figura, ensarta en este orden: excéntrica (reborde hacia el motor), biela con el collar alrededor del disco y arandela, con el mismo contorno que la excéntrica y el avellanado hacia fuera. Atornilla la arandela a la excéntrica con dos M2 x 6. Cada excéntrica va girada dos caras del hexágono (120°) respecto a la anterior. Cuando las bielas estén alineadas con los agujeros de la tapa, fija cada excéntrica al eje con una gota de cianoacrilato para que no se desplace. Un poco de vaselina o grasa de silicona en el disco reduce el ruido.
 4. Comprueba girando el eje a mano que da vueltas completas sin enganches.
 5. Pasa las bielas por los agujeros de la tapa, encaja las paletas y pega las figuras por detrás.
 6. Baja los cables de la guirnalda por los agujeros pequeños, dejando un bucle flojo dentro.
